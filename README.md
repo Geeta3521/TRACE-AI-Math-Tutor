@@ -78,9 +78,7 @@ The evaluation only measures one thing: whether TRACE finds the correct first wr
 - Handles one-variable equations (linear and quadratic) only. It does not check geometry, graphs or word problems.
 - Handwriting recognition can misread a symbol, which can cause a wrong flag.
 - If a step can't be parsed by SymPy, TRACE uses AI judgement and labels it as lower confidence.
-- In my evaluation, SymPy could verify only 5 of 10 solutions by itself. The rest relied on the AI fallback, which can be wrong.
 - The judgement of the student's replies is made by an AI and can occasionally be wrong.
-- The evaluation set is small (10 samples) and computer-generated, not real student handwriting, so it shows the approach works but is not proof of accuracy on real photos, which is likely lower.
 - Hindi and Kannada replies have not yet been reviewed by a native speaker, so some wording may sound unnatural.
 
 ## Credits
