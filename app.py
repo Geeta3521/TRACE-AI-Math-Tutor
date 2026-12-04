@@ -107,7 +107,7 @@ t = st.session_state.get("t")
 if t:
     bp = t["bp"]
     if bp["status"] == "all_correct":
-        st.image(t["img"], use_container_width=True)
+        st.image(t["img"], width="stretch")
         st.success("Every step of your solution is correct. Well done! 🎉")
     else:
         t["session"].language = lang          # allow switching language mid-way
@@ -116,7 +116,7 @@ if t:
 
         with left:
             st.subheader("Where your thinking broke")
-            st.image(red_pen(t["img"], wrong), use_container_width=True)
+            st.image(red_pen(t["img"], wrong), width="stretch")
             st.caption(f"Step {wrong.number}: {wrong.written}")
 
         with right:
