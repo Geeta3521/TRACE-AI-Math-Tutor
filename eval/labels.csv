@@ -1,0 +1,11 @@
+file,expected_wrong_step,mistake_type
+01.jpg,2,transposition_sign
+02.jpg,0,none
+03.jpg,2,distribution
+04.jpg,2,partial_division
+05.jpg,3,arithmetic_slip
+06.jpg,0,none
+07.jpg,2,factor_signs
+08.jpg,2,factor_signs
+09.jpg,0,none
+10.jpg,2,transposition_sign

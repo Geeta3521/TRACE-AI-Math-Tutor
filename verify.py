@@ -5,16 +5,23 @@ from sympy.parsing.sympy_parser import (
     implicit_multiplication_application, convert_xor,
 )
 
-# lets SymPy read "2x" as 2*x and "x^2" as x**2
 TRANSFORMS = standard_transformations + (implicit_multiplication_application, convert_xor)
+
+
+def clean(t: str) -> str:
+    t = (t.replace("−", "-").replace("–", "-").replace("×", "*")
+          .replace("÷", "/").replace("²", "**2").replace("³", "**3"))
+    t = re.sub(r"(?i)^\s*(solve|question|q\.?\d*)\s*[:.\-]?\s*", "", t)
+    return t.strip().rstrip(".")
 
 
 def solution_set(text: str):
     """Real solutions of one step, e.g. '2x + 5 = 15' -> {5}.
     Returns None if we can't parse it (we never guess)."""
     try:
-        # allow "x = 2 or x = 3"
-        parts = [p.strip() for p in re.split(r"\bor\b|;", text) if p.strip()]
+        parts = [p.strip() for p in re.split(r"\bor\b|\band\b|;|,", clean(text)) if p.strip()]
+        if not parts:
+            return None
         total = S.EmptySet
         for p in parts:
             if "=" not in p:
@@ -23,7 +30,7 @@ def solution_set(text: str):
             eq = Eq(parse_expr(lhs, transformations=TRANSFORMS),
                     parse_expr(rhs, transformations=TRANSFORMS))
             symbols = list(eq.free_symbols)
-            if len(symbols) != 1:      # we only handle one-variable equations for now
+            if len(symbols) != 1:
                 return None
             total = total.union(solveset(eq, symbols[0], domain=S.Reals))
         return total
@@ -32,16 +39,17 @@ def solution_set(text: str):
 
 
 def find_first_breakpoint(question_sympy: str, steps) -> dict:
-    """Walk through the steps in order and return the FIRST one whose
-    solution set differs from the last verified step."""
     prev = solution_set(question_sympy)
     prev_label = "the question"
     unverified = []
 
     for s in steps:
         cur = solution_set(s.sympy_form)
-        if cur is None or prev is None:
-            unverified.append(s.number)   # can't check: flag it, don't guess
+        if cur is None:
+            unverified.append(s.number)       # can't check: flag it, don't guess
+            continue
+        if prev is None:                      # question unreadable: use first readable step
+            prev, prev_label = cur, f"step {s.number}"
             continue
         if cur != prev:
             return {"status": "error_found", "step": s.number,

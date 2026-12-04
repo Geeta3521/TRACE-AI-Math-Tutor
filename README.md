@@ -2,8 +2,6 @@
 
 An AI maths tutor for Class 10 students. TRACE doesn't print the answer. It shows the student the exact line where their own thinking broke, then guides them to fix it themselves, in English, Hindi or Kannada.
 
-**Demo video (up to 5 minutes):** https://PASTE-YOUR-VIDEO-LINK-HERE
-
 ## The problem I wanted to solve
 
 Most AI maths tools ignore what the student wrote and print a perfect solution. The student copies it and forgets it. A good teacher does something different: they point at one line in the notebook and ask a question. TRACE tries to do that.
@@ -53,7 +51,7 @@ Most AI maths tools ignore what the student wrote and print a perfect solution. 
 
 ## My approach
 
-**SymPy decides what is wrong, not the AI.** Language models can sound sure and still be wrong about maths. So Gemini only reads the handwriting. The decision on correctness comes from SymPy, which gives the same answer every time. If SymPy can't parse a step, the app says so and falls back to AI judgement with lower confidence.
+**SymPy decides what is wrong wherever it can, not the AI.** Language models can sound sure and still be wrong about maths. So Gemini only reads the handwriting. The decision on correctness is made by SymPy wherever it can parse the steps, and it gives the same answer every time. When SymPy can't parse a step, it refuses to guess, and TRACE falls back to AI judgement and labels that result as lower confidence.
 
 **Only the first error matters.** Later steps often depend on an earlier mistake, so TRACE marks only the first step where the solution set changes, like a teacher's pen mark.
 
@@ -67,7 +65,11 @@ Most AI maths tools ignore what the student wrote and print a perfect solution. 
 
 ## Evaluation
 
-I tested TRACE on 10 solutions that I wrote by hand: 3 fully correct and 7 with one deliberate mistake of different types (sign on moving a term, bracket not distributed, wrong factorising signs, dividing only one term, arithmetic slip). The images and the expected answers are in the `eval/` folder (`labels.csv`). Running `python run_eval.py` reruns the test and writes the per-image results and the overall accuracy to `eval/results.md`.
+I tested TRACE on 10 solutions: 3 fully correct and 7 with one deliberate mistake of different types (sign on moving a term, bracket not distributed, wrong factorising signs, dividing only one term, arithmetic slip). The images were generated with a handwriting-style font and added tilt, shadow and noise, so they are easier than real phone photos. The images and the expected answers are in the `eval/` folder (`labels.csv`). Running `python run_eval.py` reruns the test and writes the per-image results and the overall accuracy to `eval/results.md`.
+
+**Result: 10/10 correct.** SymPy decided 5 of the 10 on its own. For the other 5, SymPy could not parse at least one step, so TRACE used its AI-judgement fallback (and labels this as lower confidence in the app). So the deterministic checker alone covered half of this test set, and the fallback covered the rest. I have not yet investigated exactly which step formats SymPy fails to parse, and improving that coverage is my next step.
+
+The full per-image table is in `eval/results.md`.
 
 The evaluation only measures one thing: whether TRACE finds the correct first wrong step (or correctly reports that every step is right). It does not measure the quality of the hints.
 
@@ -76,8 +78,9 @@ The evaluation only measures one thing: whether TRACE finds the correct first wr
 - Handles one-variable equations (linear and quadratic) only. It does not check geometry, graphs or word problems.
 - Handwriting recognition can misread a symbol, which can cause a wrong flag.
 - If a step can't be parsed by SymPy, TRACE uses AI judgement and labels it as lower confidence.
+- In my evaluation, SymPy could verify only 5 of 10 solutions by itself. The rest relied on the AI fallback, which can be wrong.
 - The judgement of the student's replies is made by an AI and can occasionally be wrong.
-- The evaluation set is small (10 samples, all in my handwriting), so it shows the approach works but is not proof of accuracy on other students' handwriting.
+- The evaluation set is small (10 samples) and computer-generated, not real student handwriting, so it shows the approach works but is not proof of accuracy on real photos, which is likely lower.
 - Hindi and Kannada replies have not yet been reviewed by a native speaker, so some wording may sound unnatural.
 
 ## Credits
