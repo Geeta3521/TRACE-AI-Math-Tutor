@@ -2,6 +2,12 @@
 
 An AI maths tutor for Class 10 students. TRACE doesn't print the answer. It shows the student the exact line where their own thinking broke, then guides them to fix it themselves, in English, Hindi or Kannada.
 
+## Project Demo
+
+**Demo video :** (https://youtu.be/PWn6fbuFakM)
+
+This screen-recorded demonstration shows the application's workflow: handwritten solution analysis, mathematical error detection, adaptive hints for a quick learner and a confused learner, multilingual support, and the teacher view.
+
 ## The problem I wanted to solve
 
 Most AI maths tools ignore what the student wrote and print a perfect solution. The student copies it and forgets it. A good teacher does something different: they point at one line in the notebook and ask a question. TRACE tries to do that.
