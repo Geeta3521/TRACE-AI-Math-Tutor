@@ -84,4 +84,4 @@ The evaluation only measures one thing: whether TRACE finds the correct first wr
 
 - [Streamlit](https://streamlit.io), [SymPy](https://www.sympy.org), [Pillow](https://python-pillow.org), [pydantic](https://docs.pydantic.dev), [python-dotenv](https://github.com/theskumar/python-dotenv), and the [google-genai](https://github.com/googleapis/python-genai) SDK.
 - Handwriting reading and tutoring text use Google Gemini (`gemini-2.5-flash`).
-- I used an AI assistant (Claude) to help write and debug the code. I can explain every part of it.
+- I used an AI assistant to debug the code. I can explain every part of it.
